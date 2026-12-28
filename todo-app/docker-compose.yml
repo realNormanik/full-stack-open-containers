@@ -1,0 +1,49 @@
+services:
+  app:
+    image: todo-front
+    build: ./todo-frontend
+    restart: unless-stopped
+
+  backend:
+    image: todo-backend
+    build: ./todo-backend
+    restart: unless-stopped
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - MONGO_URL=mongodb://the_username:the_password@mongo:27017/the_database
+    depends_on:
+      - mongo
+      - redis
+
+  nginx:
+    image: nginx:1.29
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app
+      - backend
+
+  mongo:
+    image: mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_DATABASE: the_database
+    volumes:
+      - ./todo-backend/mongo/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
+      - mongo_prod_data:/data/db
+
+  redis:
+    image: redis
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redis_prod_data:/data
+
+volumes:
+  mongo_prod_data:
+  redis_prod_data:
