@@ -12,6 +12,9 @@ services:
 
   app:
     image: todo-front-dev
+    build:
+      context: ./todo-frontend
+      dockerfile: dev.Dockerfile
     environment:
       - VITE_BACKEND_URL=/api
     volumes:

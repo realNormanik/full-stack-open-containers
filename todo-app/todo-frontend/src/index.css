@@ -1,68 +1,162 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  --color-background: oklch(96.5% 0.008 275);
+  --color-panel: oklch(100% 0 0);
+  --color-soft: oklch(95% 0.014 275);
+  --color-line: oklch(90% 0.016 275);
+  --color-foreground: oklch(22% 0.045 275);
+  --color-muted: oklch(49% 0.035 275);
+  --color-brand: oklch(50% 0.22 272);
+  --color-brand-ink: oklch(42% 0.2 272);
+  --color-on-brand: oklch(99% 0.005 272);
+  --color-done: oklch(52% 0.12 165);
+  --color-danger: oklch(52% 0.19 25);
+  --color-danger-soft: oklch(95% 0.028 25);
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  --shadow-float: 0 18px 40px -22px oklch(30% 0.12 275 / 0.35);
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    --color-background: oklch(16% 0.03 275);
+    --color-panel: oklch(21% 0.038 275);
+    --color-soft: oklch(27% 0.042 275);
+    --color-line: oklch(32% 0.042 275);
+    --color-foreground: oklch(95% 0.01 275);
+    --color-muted: oklch(73% 0.03 275);
+    --color-brand: oklch(74% 0.14 275);
+    --color-brand-ink: oklch(82% 0.1 275);
+    --color-on-brand: oklch(18% 0.05 275);
+    --color-done: oklch(79% 0.13 165);
+    --color-danger: oklch(76% 0.14 22);
+    --color-danger-soft: oklch(29% 0.07 22);
+    --shadow-float: 0 18px 40px -22px oklch(0% 0 0 / 0.7);
   }
-  a:hover {
-    color: #747bff;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
   }
+
+  body {
+    @apply m-0 min-h-screen bg-background font-sans text-base leading-normal text-foreground antialiased;
+  }
+
+  h1 {
+    @apply m-0 font-display text-6xl leading-none font-bold tracking-tighter sm:text-7xl;
+  }
+
+  p {
+    @apply m-0;
+  }
+
   button {
-    background-color: #f9f9f9;
+    @apply cursor-pointer;
   }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility page {
+  @apply mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-10 sm:py-20;
+}
+
+@utility page-head {
+  @apply flex flex-col gap-5 px-1;
+}
+
+@utility head-row {
+  @apply flex flex-wrap items-end justify-between gap-3;
+}
+
+@utility summary {
+  @apply text-sm font-medium text-muted tabular-nums;
+}
+
+/* One segment per todo: the list's progress at a glance */
+@utility meter {
+  @apply flex h-2 gap-1 overflow-hidden rounded-full;
+}
+
+@utility meter-step {
+  @apply flex-1 rounded-full bg-line transition-colors duration-500;
+
+  &[data-done="true"] {
+    @apply bg-done;
+  }
+}
+
+@utility composer {
+  @apply flex gap-2 rounded-2xl border border-line bg-panel p-2 shadow-float transition-colors focus-within:border-brand;
+}
+
+@utility composer-input {
+  @apply min-w-0 flex-1 rounded-xl border-0 bg-transparent px-3 text-base text-foreground placeholder:text-muted;
+}
+
+@utility btn {
+  @apply inline-flex shrink-0 items-center justify-center rounded-xl border-0 px-4 py-2.5 text-sm font-semibold transition-colors;
+}
+
+@utility btn-primary {
+  @apply bg-brand text-on-brand hover:bg-brand-ink;
+}
+
+@utility btn-soft {
+  @apply bg-soft text-foreground hover:bg-line active:bg-line;
+}
+
+@utility btn-danger {
+  @apply bg-transparent fill-danger hover:bg-danger-soft active:bg-danger-soft;
+}
+
+@utility todo-list {
+  @apply m-0 list-none divide-y divide-line overflow-hidden rounded-3xl border border-line bg-panel p-0;
+}
+
+@utility todo {
+  @apply flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-4 sm:flex-nowrap sm:px-5;
+}
+
+@utility todo-mark {
+  @apply grid size-6 shrink-0 place-items-center rounded-full border-2 border-muted text-xs font-bold;
+
+  &[data-done="true"] {
+    @apply border-done bg-done text-panel;
+  }
+}
+
+@utility todo-body {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+@utility todo-text {
+  @apply font-medium wrap-anywhere;
+
+  &[data-done="true"] {
+    @apply text-muted line-through;
+  }
+}
+
+@utility todo-status {
+  @apply text-xs text-muted;
+}
+
+@utility todo-actions {
+  @apply flex w-full justify-end gap-1 sm:w-auto;
+}
+
+@utility empty {
+  @apply rounded-3xl border-2 border-dashed border-line px-6 py-12 text-center text-muted;
+}
+
+@utility u1 {
+  @apply flex flex-col items-center;
 }

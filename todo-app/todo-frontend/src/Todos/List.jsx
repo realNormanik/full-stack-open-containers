@@ -1,15 +1,26 @@
-import { Fragment } from 'react'
-import Todo from './Todo'
+import Todo from "./Todo";
 
-const TodoList = ({ todos, deleteTodo, completeTodo }) => (
-  <>
-    {todos.map((todo, index) => (
-      <Fragment key={todo._id}>
-        {index > 0 && <hr />}
-        <Todo todo={todo} deleteTodo={deleteTodo} completeTodo={completeTodo} />
-      </Fragment>
-    ))}
-  </>
-)
+const TodoList = ({ todos, deleteTodo, completeTodo }) => {
+  if (todos.length === 0) {
+    return (
+      <p className="empty">
+        Nothing on your list yet. Add your first todo above.
+      </p>
+    );
+  };
 
-export default TodoList
+  return (
+    <ul className="todo-list">
+      {todos.map((todo) => (
+        <Todo
+          key={todo._id}
+          todo={todo}
+          deleteTodo={deleteTodo}
+          completeTodo={completeTodo}
+        />
+      ))}
+    </ul>
+  );
+};
+
+export default TodoList;
