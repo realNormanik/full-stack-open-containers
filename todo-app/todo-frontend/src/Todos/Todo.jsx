@@ -45,7 +45,6 @@ const Todo = ({ todo, deleteTodo, completeTodo }) => {
         <button
           className="btn btn-danger"
           onClick={() => deleteTodo(todo)}
-          aria-label="Delete todo"
         >
           Delete
         </button>
