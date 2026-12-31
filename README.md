@@ -11,7 +11,7 @@ After completing all the exercises of the course, I earned the following certifi
 ## 🚀 Demo
 
 You can view a working version of the project here:
-👉 [Vercel]()
+👉 [Vercel](https://part12-todo-app.vercel.app/)
 
 ## 🔗 Second Repository
 
