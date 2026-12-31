@@ -114,7 +114,7 @@
 }
 
 @utility btn-danger {
-  @apply bg-transparent fill-danger hover:bg-danger-soft active:bg-danger-soft;
+  @apply bg-transparent text-danger hover:bg-danger-soft active:bg-danger-soft;
 }
 
 @utility todo-list {
