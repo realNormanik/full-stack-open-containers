@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node ./bin/www",
+    "build": "npm --prefix ../todo-frontend ci --include=dev && npm --prefix ../todo-frontend run build && rm -rf dist && cp -r ../todo-frontend/dist dist",
     "dev": "nodemon --exec \"node --env-file-if-exists=.env\" ./bin/www",
     "seed": "node --env-file-if-exists=.env seed.js"
   },

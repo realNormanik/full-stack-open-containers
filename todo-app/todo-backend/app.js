@@ -1,3 +1,4 @@
+const path = require("path");
 const express = require("express");
 const logger = require("morgan");
 const cors = require("cors");
@@ -11,6 +12,8 @@ app.use(cors());
 
 app.use(logger("dev"));
 app.use(express.json());
+
+app.use(express.static(path.join(__dirname, "dist")));
 
 app.use("/", indexRouter);
 app.use("/todos", todosRouter);
